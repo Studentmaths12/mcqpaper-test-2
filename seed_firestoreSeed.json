@@ -1,0 +1,44 @@
+{
+  "papers": {
+    "paper1": {
+      "subject": "Mathematics",
+      "year": 2022,
+      "marks": 100,
+      "difficulty": "Medium",
+      "questions": [
+        {
+          "id": "1",
+          "type": "mcq",
+          "text": "What is 2+2?",
+          "options": ["1","2","3","4"],
+          "correctAnswer": "4",
+          "marks": 1
+        },
+        {
+          "id": "2",
+          "type": "short",
+          "text": "Differentiate x^2",
+          "marks": 5
+        }
+      ]
+    }
+  },
+  "markingSchemes": {
+    "scheme1": {
+      "paperId": "paper1",
+      "schemes": {
+        "1": { "type": "auto", "correctAnswer": "4" },
+        "2": { "type": "rubric", "rubric": "1 mark for derivative 2x" }
+      }
+    }
+  },
+  "users": {
+    "sampleUser": {
+      "name": "Alice",
+      "email": "alice@example.com",
+      "avatar": "",
+      "stats": { "totalSessions": 3, "avgScore": 78, "streak": 2 },
+      "createdAt": { "seconds": 1680000000 }
+    }
+  }
+}

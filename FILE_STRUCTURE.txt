@@ -1,0 +1,50 @@
+.
+├── frontend
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── public
+│   │   └── index.html
+│   └── src
+│       ├── index.tsx
+│       ├── App.tsx
+│       ├── firebase
+│       │   ├── config.ts
+│       │   ├── auth.tsx
+│       │   └── firestore.ts
+│       ├── components
+│       │   ├── Auth
+│       │   │   ├── AuthProvider.tsx
+│       │   │   ├── Login.tsx
+│       │   │   └── SignUp.tsx
+│       │   ├── Papers
+│       │   │   ├── BrowsePapers.tsx
+│       │   │   └── TakePaper.tsx
+│       │   ├── Progress
+│       │   │   └── ProgressDashboard.tsx
+│       │   ├── Admin
+│       │   │   └── AdminPanel.tsx
+│       │   └── UI
+│       │       ├── ThemeToggle.tsx
+│       │       └── Navbar.tsx
+│       ├── utils
+│       │   └── scoreCalculator.ts
+│       └── styles
+│           └── styles.css
+├── functions
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── src
+│       ├── index.ts
+│       ├── adminUtils.ts
+│       └── aiMarker.ts
+├── seed
+│   └── firestoreSeed.json
+├── .firebaserc
+├── firebase.json
+├── firestore.rules
+├── .env.example
+├── .github
+│   └── workflows
+│       └── firebase-deploy.yml
+└── docs
+    └── firestore-schema.md

@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection: each user can read/write own profile
+    match /users/{userId} {
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Papers: public read, admin write
+    match /papers/{paperId} {
+      allow read: if true;
+      allow write, create, delete: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // markingSchemes: admin only
+    match /markingSchemes/{schemeId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // sessions (user attempts)
+    match /sessions/{sessionId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null && (
+        request.auth.token.admin == true || resource.data.userId == request.auth.uid
+      );
+      // Admin can mark sessions
+    }
+
+    // goals: per-user
+    match /goals/{goalId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && (request.auth.uid == resource.data.userId || request.auth.token.admin == true);
+    }
+
+    match /{document=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}
